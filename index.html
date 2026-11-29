@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/menu.js" defer></script>
 </head>
 
 <body class="bg-cream text-forest min-h-screen flex flex-col">
@@ -33,8 +34,20 @@
       <nav id="menu" class="hidden w-full md:block md:w-auto" aria-label="Hoofdmenu">
         <ul class="flex flex-col gap-1 py-2 md:flex-row md:py-0">
           <li><a href="index.html" aria-current="page" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Home</a></li>
-          <li><a href="portfolio.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Portfolio</a></li>
-          <li><a href="project.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Project</a></li>
+          <li id="submenuOuder" class="group relative">
+            <a href="portfolio.html" id="submenuLink" aria-expanded="false" aria-controls="submenu" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream group-has-[[aria-current=page]]:underline underline-offset-4 aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">
+              Portfolio
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden md:block w-4 h-4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <ul id="submenu" class="pl-4 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg">
+              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Netwerkconfiguratie</a></li>
+              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Webserver setup</a></li>
+              <li><a href="project-portfolio-website.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Portfolio website</a></li>
+              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Linux beheer</a></li>
+              <li><a href="project-database.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Database ontwerp</a></li>
+              <li><a href="project-iot.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">IoT-project</a></li>
+            </ul>
+          </li>
           <li><a href="contact.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Contact</a></li>
         </ul>
       </nav>
@@ -87,7 +100,7 @@
           <article class="bg-white border-2 border-olive rounded-lg overflow-hidden">
             <img src="assets/images/aquarel-golven.avif" alt="Groene en crèmekleurige golvende vormen" width="626" height="351" class="w-full aspect-video object-cover">
             <div class="p-4">
-              <h3 class="font-bold"><a href="project.html" class="hover:text-olive hover:underline">Netwerkconfiguratie</a></h3>
+              <h3 class="font-bold"><a href="project-netwerkconfiguratie.html" class="hover:text-olive hover:underline">Netwerkconfiguratie</a></h3>
               <p class="text-sm">Een VLAN-netwerk met routing en switching via Cisco-apparatuur</p>
             </div>
           </article>
@@ -95,16 +108,16 @@
           <article class="bg-white border-2 border-olive rounded-lg overflow-hidden">
             <img src="assets/images/papier-golven.avif" alt="Lagen papier in groen, crème en beige" width="740" height="416" class="w-full aspect-video object-cover">
             <div class="p-4">
-              <h3 class="font-bold"><a href="project.html" class="hover:text-olive hover:underline">Webserver setup</a></h3>
-              <p class="text-sm">Apache/Nginx installeren en instellen op een Linux-server</p>
+              <h3 class="font-bold"><a href="project-webserver.html" class="hover:text-olive hover:underline">Webserver setup</a></h3>
+              <p class="text-sm">Apache en Nginx installeren en instellen op een Linux-server</p>
             </div>
           </article>
 
           <article class="bg-white border-2 border-olive rounded-lg overflow-hidden">
             <img src="assets/images/aquarel-vlakken.avif" alt="Abstracte vlakken in groen, bruin en zandkleur" width="740" height="415" class="w-full aspect-video object-cover">
             <div class="p-4">
-              <h3 class="font-bold"><a href="project.html" class="hover:text-olive hover:underline">Portfolio website</a></h3>
-              <p class="text-sm">Responsieve website met HTML5, CSS3 en Bootstrap</p>
+              <h3 class="font-bold"><a href="project-portfolio-website.html" class="hover:text-olive hover:underline">Portfolio website</a></h3>
+              <p class="text-sm">Deze responsieve website, gemaakt met HTML, Tailwind CSS en JavaScript</p>
             </div>
           </article>
         </div>
@@ -155,23 +168,5 @@
     </div>
   </footer>
 
-  <script>
-    const knop = document.getElementById('menuKnop');
-    const menu = document.getElementById('menu');
-
-    knop.addEventListener('click', function () {
-      menu.classList.toggle('hidden');
-      const open = !menu.classList.contains('hidden');
-      knop.setAttribute('aria-expanded', open);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !menu.classList.contains('hidden') && window.innerWidth < 768) {
-        menu.classList.add('hidden');
-        knop.setAttribute('aria-expanded', 'false');
-        knop.focus();
-      }
-    });
-  </script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Netwerkconfiguratie met VLANs — Samir Azaoum</title>
-  <meta name="description" content="Hoe ik een VLAN-netwerk opzette met Cisco: subnetten berekenen, VLANs op een switch en inter-VLAN routing via een router.">
+  <title>Database ontwerp voor een inventaris — Samir Azaoum</title>
+  <meta name="description" content="Project over een databaseontwerp en SQL-queries voor een inventarissysteem. Dit project komt binnenkort online.">
   <link rel="icon" href="assets/images/logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/menu.js" defer></script>
 </head>
 
 <body class="bg-cream text-forest min-h-screen flex flex-col">
@@ -33,8 +34,20 @@
       <nav id="menu" class="hidden w-full md:block md:w-auto" aria-label="Hoofdmenu">
         <ul class="flex flex-col gap-1 py-2 md:flex-row md:py-0">
           <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Home</a></li>
-          <li><a href="portfolio.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Portfolio</a></li>
-          <li><a href="project.html" aria-current="page" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Project</a></li>
+          <li id="submenuOuder" class="group relative">
+            <a href="portfolio.html" id="submenuLink" aria-expanded="false" aria-controls="submenu" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream group-has-[[aria-current=page]]:underline underline-offset-4 aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">
+              Portfolio
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden md:block w-4 h-4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <ul id="submenu" class="pl-4 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg">
+              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Netwerkconfiguratie</a></li>
+              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Webserver setup</a></li>
+              <li><a href="project-portfolio-website.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Portfolio website</a></li>
+              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Linux beheer</a></li>
+              <li><a href="project-database.html" aria-current="page" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Database ontwerp</a></li>
+              <li><a href="project-iot.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">IoT-project</a></li>
+            </ul>
+          </li>
           <li><a href="contact.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Contact</a></li>
         </ul>
       </nav>
@@ -50,46 +63,17 @@
       </a>
 
       <p class="uppercase tracking-widest text-sm font-semibold text-olive mt-4 mb-1">Project</p>
-      <h1 class="text-3xl font-bold tracking-tight mb-6">Netwerkconfiguratie</h1>
+      <h1 class="text-3xl font-bold tracking-tight mb-6">Database ontwerp</h1>
 
-      <figure class="mb-6 md:w-3/4">
-        <img src="assets/images/aquarel-golven.avif" alt="Groene en crèmekleurige golvende vormen" width="626" height="351" class="w-full aspect-video object-cover rounded-lg border-2 border-olive">
-        <figcaption class="mt-2 text-sm text-forest/70">Een sfeerbeeld voor dit project (later vervang ik dit door een screenshot van mijn netwerk).</figcaption>
-      </figure>
-
-      <h2 class="text-xl font-bold tracking-tight mb-2">Beschrijving</h2>
-      <p class="mb-3">
-        In dit project heb ik een VLAN-netwerk opgezet met routing en switching via Cisco-apparatuur.
-        Ik heb subnetten berekend, VLANs geconfigureerd op een Cisco-switch en inter-VLAN routing ingesteld via een router.
-      </p>
-      <p class="mb-6">
-        Dit project heeft me geholpen om de praktische kant van netwerken beter te begrijpen.
-      </p>
-
-      <h2 class="text-xl font-bold tracking-tight mb-2">Wat ik maakte</h2>
-      <ul class="space-y-2">
-        <li class="flex items-start gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          Subnetten berekend voor het netwerk
-        </li>
-        <li class="flex items-start gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          VLANs geconfigureerd op een Cisco-switch
-        </li>
-        <li class="flex items-start gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          Inter-VLAN routing ingesteld via een router
-        </li>
-      </ul>
+      <p class="mb-3">Databaseontwerp en SQL-queries voor een inventarissysteem.</p>
+      <p class="mb-6 font-semibold">De nieuwste projecten komen weldra online.</p>
     </main>
 
     <aside class="lg:w-1/4 bg-olive text-cream rounded-lg p-6 h-fit">
       <h2 class="text-xl font-bold tracking-tight mb-3">Technologieën</h2>
       <ul class="flex flex-wrap gap-2">
-        <li class="bg-cream text-forest text-sm font-semibold px-3 py-1 rounded-full">Netwerken</li>
-        <li class="bg-cream text-forest text-sm font-semibold px-3 py-1 rounded-full">Cisco</li>
-        <li class="bg-cream text-forest text-sm font-semibold px-3 py-1 rounded-full">VLAN</li>
-        <li class="bg-cream text-forest text-sm font-semibold px-3 py-1 rounded-full">Packet Tracer</li>
+        <li class="bg-cream text-forest text-sm font-semibold px-3 py-1 rounded-full">SQL</li>
+        <li class="bg-cream text-forest text-sm font-semibold px-3 py-1 rounded-full">Databases</li>
       </ul>
     </aside>
   </div>
@@ -115,23 +99,5 @@
     </div>
   </footer>
 
-  <script>
-    const knop = document.getElementById('menuKnop');
-    const menu = document.getElementById('menu');
-
-    knop.addEventListener('click', function () {
-      menu.classList.toggle('hidden');
-      const open = !menu.classList.contains('hidden');
-      knop.setAttribute('aria-expanded', open);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !menu.classList.contains('hidden') && window.innerWidth < 768) {
-        menu.classList.add('hidden');
-        knop.setAttribute('aria-expanded', 'false');
-        knop.focus();
-      }
-    });
-  </script>
 </body>
 </html>

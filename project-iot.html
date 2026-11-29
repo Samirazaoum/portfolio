@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT-project met een Raspberry Pi — Samir Azaoum</title>
+  <meta name="description" content="Project over temperatuur en vochtigheid meten met een Raspberry Pi. Dit project komt binnenkort online.">
+  <link rel="icon" href="assets/images/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/menu.js" defer></script>
+</head>
+
+<body class="bg-cream text-forest min-h-screen flex flex-col">
+
+  <a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-forest focus:text-cream focus:font-semibold focus:px-4 focus:py-2 focus:rounded">Naar de inhoud</a>
+
+  <header class="bg-cream border-b-2 border-olive">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 rounded">
+        <img src="assets/images/logo.png" alt="" width="240" height="240" class="w-14 h-14">
+        <span class="font-bold uppercase tracking-widest text-sm">Samir Azaoum</span>
+      </a>
+
+      <button id="menuKnop" type="button" class="cursor-pointer md:hidden p-2 rounded hover:bg-olive hover:text-cream" aria-expanded="false" aria-controls="menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <span class="sr-only">Menu openen</span>
+      </button>
+
+      <nav id="menu" class="hidden w-full md:block md:w-auto" aria-label="Hoofdmenu">
+        <ul class="flex flex-col gap-1 py-2 md:flex-row md:py-0">
+          <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Home</a></li>
+          <li id="submenuOuder" class="group relative">
+            <a href="portfolio.html" id="submenuLink" aria-expanded="false" aria-controls="submenu" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream group-has-[[aria-current=page]]:underline underline-offset-4 aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">
+              Portfolio
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden md:block w-4 h-4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <ul id="submenu" class="pl-4 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg">
+              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Netwerkconfiguratie</a></li>
+              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Webserver setup</a></li>
+              <li><a href="project-portfolio-website.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Portfolio website</a></li>
+              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Linux beheer</a></li>
+              <li><a href="project-database.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Database ontwerp</a></li>
+              <li><a href="project-iot.html" aria-current="page" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">IoT-project</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto w-full px-4 py-8 flex-1 flex flex-col lg:flex-row gap-6">
+
+    <main id="inhoud" class="lg:w-3/4 bg-white border-2 border-olive rounded-lg p-6">
+      <a href="portfolio.html" class="inline-flex items-center gap-1 text-sm font-semibold text-olive hover:underline">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Terug naar portfolio
+      </a>
+
+      <p class="uppercase tracking-widest text-sm font-semibold text-olive mt-4 mb-1">Project</p>
+      <h1 class="text-3xl font-bold tracking-tight mb-6">IoT-project</h1>
+
+      <p class="mb-3">Temperatuur en vochtigheid meten met een Raspberry Pi.</p>
+      <p class="mb-6 font-semibold">De nieuwste projecten komen weldra online.</p>
+    </main>
+
+    <aside class="lg:w-1/4 bg-olive text-cream rounded-lg p-6 h-fit">
+      <h2 class="text-xl font-bold tracking-tight mb-3">Technologieën</h2>
+      <ul class="flex flex-wrap gap-2">
+        <li class="bg-cream text-forest text-sm font-semibold px-3 py-1 rounded-full">Raspberry Pi</li>
+        <li class="bg-cream text-forest text-sm font-semibold px-3 py-1 rounded-full">IoT</li>
+        <li class="bg-cream text-forest text-sm font-semibold px-3 py-1 rounded-full">Python</li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="bg-forest text-cream">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+      <p>Samir Azaoum &bull; <a href="contact.html" class="underline underline-offset-4 hover:text-white">Contact</a> &bull; &copy; 2026</p>
+
+      <ul class="flex gap-2">
+        <li>
+          <a href="#" class="block p-2 rounded hover:bg-olive">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            <span class="sr-only">LinkedIn van Samir Azaoum</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="block p-2 rounded hover:bg-olive">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span class="sr-only">GitHub van Samir Azaoum</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/portfolio.js" defer></script>
+  <script src="js/menu.js" defer></script>
 </head>
 
 <body class="bg-cream text-forest min-h-screen flex flex-col">
@@ -33,8 +35,20 @@
       <nav id="menu" class="hidden w-full md:block md:w-auto" aria-label="Hoofdmenu">
         <ul class="flex flex-col gap-1 py-2 md:flex-row md:py-0">
           <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Home</a></li>
-          <li><a href="portfolio.html" aria-current="page" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Portfolio</a></li>
-          <li><a href="project.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Project</a></li>
+          <li id="submenuOuder" class="group relative">
+            <a href="portfolio.html" id="submenuLink" aria-current="page" aria-expanded="false" aria-controls="submenu" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream group-has-[[aria-current=page]]:underline underline-offset-4 aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">
+              Portfolio
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden md:block w-4 h-4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <ul id="submenu" class="pl-4 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg">
+              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Netwerkconfiguratie</a></li>
+              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Webserver setup</a></li>
+              <li><a href="project-portfolio-website.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Portfolio website</a></li>
+              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Linux beheer</a></li>
+              <li><a href="project-database.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Database ontwerp</a></li>
+              <li><a href="project-iot.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">IoT-project</a></li>
+            </ul>
+          </li>
           <li><a href="contact.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Contact</a></li>
         </ul>
       </nav>
@@ -47,45 +61,17 @@
       <p class="uppercase tracking-widest text-sm font-semibold text-olive mb-1">Portfolio</p>
       <h1 class="text-3xl font-bold tracking-tight mb-6">Mijn projecten</h1>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <p id="melding" class="mb-6 font-semibold" aria-live="polite">Even geduld…</p>
 
-        <article>
-          <img src="assets/images/aquarel-golven.avif" alt="Groene en crèmekleurige golvende vormen" width="626" height="351" class="w-full aspect-[4/3] object-cover rounded border-2 border-olive">
-          <h2 class="font-bold mt-2"><a href="project.html" class="hover:text-olive hover:underline">Netwerkconfiguratie</a></h2>
-          <p class="text-sm">Een VLAN-netwerk met routing en switching via Cisco-apparatuur</p>
+      <div id="projecten" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <template id="projectSjabloon">
+        <article class="bg-white">
+          <img data-veld="afbeelding" src="assets/images/placeholder.png" alt="" width="400" height="300" class="w-full aspect-[4/3] object-cover rounded border-2 border-olive">
+          <h2 class="font-bold mt-2"><a data-veld="link" href="portfolio.html" class="hover:text-olive hover:underline"></a></h2>
+          <p data-veld="samenvatting" class="text-sm"></p>
         </article>
-
-        <article>
-          <img src="assets/images/papier-golven.avif" alt="Lagen papier in groen, crème en beige" width="740" height="416" class="w-full aspect-[4/3] object-cover rounded border-2 border-olive">
-          <h2 class="font-bold mt-2"><a href="project.html" class="hover:text-olive hover:underline">Webserver setup</a></h2>
-          <p class="text-sm">Apache/Nginx installeren en instellen op een Linux-server</p>
-        </article>
-
-        <article>
-          <img src="assets/images/aquarel-vlakken.avif" alt="Abstracte vlakken in groen, bruin en zandkleur" width="740" height="415" class="w-full aspect-[4/3] object-cover rounded border-2 border-olive">
-          <h2 class="font-bold mt-2"><a href="project.html" class="hover:text-olive hover:underline">Portfolio website</a></h2>
-          <p class="text-sm">Responsieve website met HTML5, CSS3 en Bootstrap</p>
-        </article>
-
-        <article>
-          <img src="assets/images/placeholder.png" alt="Nog geen afbeelding voor Linux beheer" width="400" height="400" class="w-full aspect-[4/3] object-cover rounded border-2 border-olive">
-          <h2 class="font-bold mt-2"><a href="project.html" class="hover:text-olive hover:underline">Linux beheer</a></h2>
-          <p class="text-sm">Gebruikers, rechten en services beheren op Ubuntu</p>
-        </article>
-
-        <article>
-          <img src="assets/images/placeholder.png" alt="Nog geen afbeelding voor Database ontwerp" width="400" height="400" class="w-full aspect-[4/3] object-cover rounded border-2 border-olive">
-          <h2 class="font-bold mt-2"><a href="project.html" class="hover:text-olive hover:underline">Database ontwerp</a></h2>
-          <p class="text-sm">Databaseontwerp en SQL-queries voor een inventarissysteem</p>
-        </article>
-
-        <article>
-          <img src="assets/images/placeholder.png" alt="Nog geen afbeelding voor het IoT-project" width="400" height="400" class="w-full aspect-[4/3] object-cover rounded border-2 border-olive">
-          <h2 class="font-bold mt-2"><a href="project.html" class="hover:text-olive hover:underline">IoT-project</a></h2>
-          <p class="text-sm">Temperatuur en vochtigheid meten met een Raspberry Pi</p>
-        </article>
-
-      </div>
+      </template>
     </main>
 
     <aside class="lg:w-1/4 bg-olive text-cream rounded-lg p-6 h-fit">
@@ -120,23 +106,5 @@
     </div>
   </footer>
 
-  <script>
-    const knop = document.getElementById('menuKnop');
-    const menu = document.getElementById('menu');
-
-    knop.addEventListener('click', function () {
-      menu.classList.toggle('hidden');
-      const open = !menu.classList.contains('hidden');
-      knop.setAttribute('aria-expanded', open);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !menu.classList.contains('hidden') && window.innerWidth < 768) {
-        menu.classList.add('hidden');
-        knop.setAttribute('aria-expanded', 'false');
-        knop.focus();
-      }
-    });
-  </script>
 </body>
 </html>
