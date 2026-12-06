@@ -22,6 +22,8 @@ fetch("json/projecten.json")
 
       afbeelding.src = project.afbeelding;
       afbeelding.alt = project.alt;
+      afbeelding.width = project.breedte;
+      afbeelding.height = project.hoogte;
       link.href = project.link;
       link.textContent = project.titel;
       kaartje.querySelector('[data-veld="samenvatting"]').textContent = project.samenvatting;

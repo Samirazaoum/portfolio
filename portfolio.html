@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projecten — Samir Azaoum</title>
   <meta name="description" content="Overzicht van mijn projecten: netwerkconfiguratie, webserver, Linux beheer, databaseontwerp en een IoT-project met een Raspberry Pi.">
-  <link rel="icon" href="assets/images/logo.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#283618">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,43 +16,49 @@
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/portfolio.js" defer></script>
+  <script src="js/dark-mode.js" defer></script>
+  <script src="js/script.js" defer></script>
   <script src="js/menu.js" defer></script>
 </head>
 
-<body class="bg-cream text-forest min-h-screen flex flex-col">
+<body class="bg-cream text-forest min-h-screen flex flex-col dark:bg-donker dark:text-cream">
 
   <a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-forest focus:text-cream focus:font-semibold focus:px-4 focus:py-2 focus:rounded">Naar de inhoud</a>
 
-  <header class="bg-cream border-b-2 border-olive">
+  <header class="bg-cream border-b-2 border-olive dark:bg-donker">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 rounded">
-        <img src="assets/images/logo.png" alt="" width="240" height="240" class="w-14 h-14">
+        <img src="assets/images/logo.webp" alt="" width="112" height="112" class="w-14 h-14">
         <span class="font-bold uppercase tracking-widest text-sm">Samir Azaoum</span>
       </a>
 
-      <button id="menuKnop" type="button" class="cursor-pointer md:hidden p-2 rounded hover:bg-olive hover:text-cream" aria-expanded="false" aria-controls="menu">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-        <span class="sr-only">Menu openen</span>
-      </button>
+      <div class="flex items-center gap-2 md:order-last md:ml-3">
+        <button id="modusKnop" type="button" class="cursor-pointer text-sm font-semibold px-3 py-2 rounded border-2 border-olive hover:bg-olive hover:text-cream dark:border-salie">Donkere modus</button>
+
+        <button id="menuKnop" type="button" class="cursor-pointer md:hidden p-2 rounded hover:bg-olive hover:text-cream" aria-expanded="false" aria-controls="menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <span class="sr-only">Menu openen</span>
+        </button>
+      </div>
 
       <nav id="menu" class="hidden w-full md:block md:w-auto" aria-label="Hoofdmenu">
         <ul class="flex flex-col gap-1 py-2 md:flex-row md:py-0">
-          <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Home</a></li>
+          <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">Home</a></li>
           <li id="submenuOuder" class="group relative">
-            <a href="portfolio.html" id="submenuLink" aria-current="page" aria-expanded="false" aria-controls="submenu" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream group-has-[[aria-current=page]]:underline underline-offset-4 aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">
+            <a href="portfolio.html" id="submenuLink" aria-current="page" aria-expanded="false" aria-controls="submenu" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream group-has-[[aria-current=page]]:underline underline-offset-4 aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">
               Portfolio
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden md:block w-4 h-4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </a>
-            <ul id="submenu" class="pl-4 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg">
-              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Netwerkconfiguratie</a></li>
-              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Webserver setup</a></li>
-              <li><a href="project-portfolio-website.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Portfolio website</a></li>
-              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Linux beheer</a></li>
-              <li><a href="project-database.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Database ontwerp</a></li>
-              <li><a href="project-iot.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">IoT-project</a></li>
+            <ul id="submenu" class="pl-4 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg dark:md:bg-donker">
+              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Netwerkconfiguratie</a></li>
+              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Webserver setup</a></li>
+              <li><a href="project-portfolio-website.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Portfolio website</a></li>
+              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Linux beheer</a></li>
+              <li><a href="project-database.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Database ontwerp</a></li>
+              <li><a href="project-iot.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">IoT-project</a></li>
             </ul>
           </li>
-          <li><a href="contact.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Contact</a></li>
+          <li><a href="contact.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -57,8 +66,8 @@
 
   <div class="max-w-6xl mx-auto w-full px-4 py-8 flex-1 flex flex-col lg:flex-row gap-6">
 
-    <main id="inhoud" class="lg:w-3/4 bg-white border-2 border-olive rounded-lg p-6">
-      <p class="uppercase tracking-widest text-sm font-semibold text-olive mb-1">Portfolio</p>
+    <main id="inhoud" class="lg:w-3/4 bg-white border-2 border-olive rounded-lg p-6 dark:bg-forest">
+      <p class="uppercase tracking-widest text-sm font-semibold text-olive mb-1 dark:text-salie">Portfolio</p>
       <h1 class="text-3xl font-bold tracking-tight mb-6">Mijn projecten</h1>
 
       <p id="melding" class="mb-6 font-semibold" aria-live="polite">Even geduld…</p>
@@ -66,9 +75,9 @@
       <div id="projecten" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
       <template id="projectSjabloon">
-        <article class="bg-white">
-          <img data-veld="afbeelding" src="assets/images/placeholder.png" alt="" width="400" height="300" class="w-full aspect-[4/3] object-cover rounded border-2 border-olive">
-          <h2 class="font-bold mt-2"><a data-veld="link" href="portfolio.html" class="hover:text-olive hover:underline"></a></h2>
+        <article class="bg-white dark:bg-forest">
+          <img data-veld="afbeelding" src="assets/images/placeholder.webp" alt="" width="400" height="400" class="w-full aspect-[4/3] object-cover rounded border-2 border-olive">
+          <h2 class="font-bold mt-2"><a data-veld="link" href="portfolio.html" class="hover:text-olive hover:underline dark:hover:text-salie"></a></h2>
           <p data-veld="samenvatting" class="text-sm"></p>
         </article>
       </template>
@@ -85,9 +94,9 @@
     </aside>
   </div>
 
-  <footer class="bg-forest text-cream">
+  <footer class="bg-forest text-cream dark:border-t-2 dark:border-olive">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-sm">
-      <p>Samir Azaoum &bull; <a href="contact.html" class="underline underline-offset-4 hover:text-white">Contact</a> &bull; &copy; 2026</p>
+      <p>&copy; <span data-jaar>2026</span> Samir Azaoum &bull; <a href="contact.html" class="underline underline-offset-4 hover:text-white">Contact</a></p>
 
       <ul class="flex gap-2">
         <li>

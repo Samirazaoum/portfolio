@@ -1,7 +1,11 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-olive: #606c38;
   --color-forest: #283618;
   --color-cream: #fefae0;
+  --color-donker: #141b0c;
+  --color-salie: #ccd5ae;
 }

@@ -4,51 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio website met Tailwind CSS — Samir Azaoum</title>
-  <meta name="description" content="Hoe ik deze portfolio-website bouwde met HTML, Tailwind CSS en JavaScript, en ze online zette met GitHub en Netlify.">
-  <link rel="icon" href="assets/images/logo.png">
+  <meta name="description" content="Hoe ik deze portfolio-website bouwde met HTML, Tailwind CSS en JavaScript, met een donkere stand, een slideshow en een kaart.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#283618">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/dark-mode.js" defer></script>
+  <script src="js/script.js" defer></script>
   <script src="js/menu.js" defer></script>
 </head>
 
-<body class="bg-cream text-forest min-h-screen flex flex-col">
+<body class="bg-cream text-forest min-h-screen flex flex-col dark:bg-donker dark:text-cream">
 
   <a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-forest focus:text-cream focus:font-semibold focus:px-4 focus:py-2 focus:rounded">Naar de inhoud</a>
 
-  <header class="bg-cream border-b-2 border-olive">
+  <header class="bg-cream border-b-2 border-olive dark:bg-donker">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 rounded">
-        <img src="assets/images/logo.png" alt="" width="240" height="240" class="w-14 h-14">
+        <img src="assets/images/logo.webp" alt="" width="112" height="112" class="w-14 h-14">
         <span class="font-bold uppercase tracking-widest text-sm">Samir Azaoum</span>
       </a>
 
-      <button id="menuKnop" type="button" class="cursor-pointer md:hidden p-2 rounded hover:bg-olive hover:text-cream" aria-expanded="false" aria-controls="menu">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-        <span class="sr-only">Menu openen</span>
-      </button>
+      <div class="flex items-center gap-2 md:order-last md:ml-3">
+        <button id="modusKnop" type="button" class="cursor-pointer text-sm font-semibold px-3 py-2 rounded border-2 border-olive hover:bg-olive hover:text-cream dark:border-salie">Donkere modus</button>
+
+        <button id="menuKnop" type="button" class="cursor-pointer md:hidden p-2 rounded hover:bg-olive hover:text-cream" aria-expanded="false" aria-controls="menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <span class="sr-only">Menu openen</span>
+        </button>
+      </div>
 
       <nav id="menu" class="hidden w-full md:block md:w-auto" aria-label="Hoofdmenu">
         <ul class="flex flex-col gap-1 py-2 md:flex-row md:py-0">
-          <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Home</a></li>
+          <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">Home</a></li>
           <li id="submenuOuder" class="group relative">
-            <a href="portfolio.html" id="submenuLink" aria-expanded="false" aria-controls="submenu" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream group-has-[[aria-current=page]]:underline underline-offset-4 aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">
+            <a href="portfolio.html" id="submenuLink" aria-expanded="false" aria-controls="submenu" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream group-has-[[aria-current=page]]:underline underline-offset-4 aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">
               Portfolio
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden md:block w-4 h-4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </a>
-            <ul id="submenu" class="pl-4 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg">
-              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Netwerkconfiguratie</a></li>
-              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Webserver setup</a></li>
-              <li><a href="project-portfolio-website.html" aria-current="page" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Portfolio website</a></li>
-              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Linux beheer</a></li>
-              <li><a href="project-database.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Database ontwerp</a></li>
-              <li><a href="project-iot.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">IoT-project</a></li>
+            <ul id="submenu" class="pl-4 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg dark:md:bg-donker">
+              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Netwerkconfiguratie</a></li>
+              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Webserver setup</a></li>
+              <li><a href="project-portfolio-website.html" aria-current="page" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Portfolio website</a></li>
+              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Linux beheer</a></li>
+              <li><a href="project-database.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Database ontwerp</a></li>
+              <li><a href="project-iot.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">IoT-project</a></li>
             </ul>
           </li>
-          <li><a href="contact.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Contact</a></li>
+          <li><a href="contact.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -56,19 +65,40 @@
 
   <div class="max-w-6xl mx-auto w-full px-4 py-8 flex-1 flex flex-col lg:flex-row gap-6">
 
-    <main id="inhoud" class="lg:w-3/4 bg-white border-2 border-olive rounded-lg p-6">
-      <a href="portfolio.html" class="inline-flex items-center gap-1 text-sm font-semibold text-olive hover:underline">
+    <main id="inhoud" class="lg:w-3/4 bg-white border-2 border-olive rounded-lg p-6 dark:bg-forest">
+      <a href="portfolio.html" class="inline-flex items-center gap-1 text-sm font-semibold text-olive hover:underline dark:text-salie">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
         Terug naar portfolio
       </a>
 
-      <p class="uppercase tracking-widest text-sm font-semibold text-olive mt-4 mb-1">Project</p>
+      <p class="uppercase tracking-widest text-sm font-semibold text-olive mt-4 mb-1 dark:text-salie">Project</p>
       <h1 class="text-3xl font-bold tracking-tight mb-6">Portfolio website</h1>
 
-      <figure class="mb-6 md:w-3/4">
-        <img src="assets/images/aquarel-vlakken.avif" alt="Abstracte vlakken in groen, bruin en zandkleur" width="740" height="415" class="w-full aspect-video object-cover rounded-lg border-2 border-olive">
-        <figcaption class="mt-2 text-sm text-forest/70">Een sfeerbeeld in de kleuren van mijn website.</figcaption>
-      </figure>
+      <section aria-labelledby="slideshow-titel" class="mb-8">
+        <h2 id="slideshow-titel" class="text-xl font-bold tracking-tight mb-3">Beelden van mijn website</h2>
+
+        <div tabindex="0" role="region" aria-label="Slideshow met schermafbeeldingen van mijn website"
+          class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth motion-reduce:scroll-auto rounded-lg border-2 border-olive">
+          <figure id="dia-1" class="snap-center shrink-0 w-full">
+            <img src="assets/images/scherm-startpagina-donker.webp" alt="Startpagina in de donkere stand: menu, de titel Hallo, ik ben Samir, mijn profielfoto en een groen vak met mijn skills" width="800" height="456" class="w-full aspect-video object-cover">
+            <figcaption class="p-3 text-sm bg-cream dark:bg-donker">Dia 1 van 3: de startpagina in de donkere stand.</figcaption>
+          </figure>
+          <figure id="dia-2" class="snap-center shrink-0 w-full">
+            <img src="assets/images/scherm-portfolio-licht.webp" alt="Portfoliopagina in de lichte stand met kaartjes van mijn projecten en het menu met Portfolio als huidige pagina" width="800" height="456" loading="lazy" class="w-full aspect-video object-cover">
+            <figcaption class="p-3 text-sm bg-cream dark:bg-donker">Dia 2 van 3: de projecten komen uit een JSON-bestand.</figcaption>
+          </figure>
+          <figure id="dia-3" class="snap-center shrink-0 w-full">
+            <img src="assets/images/scherm-contact-kaart.webp" alt="Contactpagina met het formulier en rechts een kaart van Antwerpen met mijn eigen SA-icoon als speld" width="800" height="456" loading="lazy" class="w-full aspect-video object-cover">
+            <figcaption class="p-3 text-sm bg-cream dark:bg-donker">Dia 3 van 3: het contactformulier en de kaart met mijn eigen icoon.</figcaption>
+          </figure>
+        </div>
+
+        <nav aria-label="Kies een dia" class="flex justify-center gap-3 mt-4">
+          <a href="#dia-1" class="size-10 flex items-center justify-center rounded-full bg-olive text-cream font-bold hover:bg-forest dark:hover:bg-donker"><span class="sr-only">Dia </span>1</a>
+          <a href="#dia-2" class="size-10 flex items-center justify-center rounded-full bg-olive text-cream font-bold hover:bg-forest dark:hover:bg-donker"><span class="sr-only">Dia </span>2</a>
+          <a href="#dia-3" class="size-10 flex items-center justify-center rounded-full bg-olive text-cream font-bold hover:bg-forest dark:hover:bg-donker"><span class="sr-only">Dia </span>3</a>
+        </nav>
+      </section>
 
       <h2 class="text-xl font-bold tracking-tight mb-2">Beschrijving</h2>
       <p class="mb-3">
@@ -81,15 +111,15 @@
       <h2 class="text-xl font-bold tracking-tight mb-2">Wat ik maakte</h2>
       <ul class="space-y-2 mb-6">
         <li class="flex items-start gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive dark:text-salie" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
           Een responsieve layout die werkt op gsm, tablet en computer
         </li>
         <li class="flex items-start gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive dark:text-salie" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
           Een menu met submenu dat je met het toetsenbord kunt bedienen
         </li>
         <li class="flex items-start gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive dark:text-salie" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
           Een contactformulier met duidelijke foutmeldingen via Netlify Forms
         </li>
       </ul>
@@ -106,9 +136,9 @@
     </aside>
   </div>
 
-  <footer class="bg-forest text-cream">
+  <footer class="bg-forest text-cream dark:border-t-2 dark:border-olive">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-sm">
-      <p>Samir Azaoum &bull; <a href="contact.html" class="underline underline-offset-4 hover:text-white">Contact</a> &bull; &copy; 2026</p>
+      <p>&copy; <span data-jaar>2026</span> Samir Azaoum &bull; <a href="contact.html" class="underline underline-offset-4 hover:text-white">Contact</a></p>
 
       <ul class="flex gap-2">
         <li>

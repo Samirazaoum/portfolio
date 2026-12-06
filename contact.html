@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — Samir Azaoum</title>
   <meta name="description" content="Stuur Samir Azaoum een bericht over een stage, een project of een vraag via het contactformulier.">
-  <link rel="icon" href="assets/images/logo.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#283618">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,43 +18,49 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
   <script src="js/contact-kaart.js" defer></script>
+  <script src="js/dark-mode.js" defer></script>
+  <script src="js/script.js" defer></script>
   <script src="js/menu.js" defer></script>
 </head>
 
-<body class="bg-cream text-forest min-h-screen flex flex-col">
+<body class="bg-cream text-forest min-h-screen flex flex-col dark:bg-donker dark:text-cream">
 
   <a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-forest focus:text-cream focus:font-semibold focus:px-4 focus:py-2 focus:rounded">Naar de inhoud</a>
 
-  <header class="bg-cream border-b-2 border-olive">
+  <header class="bg-cream border-b-2 border-olive dark:bg-donker">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
       <a href="index.html" class="flex items-center gap-3 rounded">
-        <img src="assets/images/logo.png" alt="" width="240" height="240" class="w-14 h-14">
+        <img src="assets/images/logo.webp" alt="" width="112" height="112" class="w-14 h-14">
         <span class="font-bold uppercase tracking-widest text-sm">Samir Azaoum</span>
       </a>
 
-      <button id="menuKnop" type="button" class="cursor-pointer md:hidden p-2 rounded hover:bg-olive hover:text-cream" aria-expanded="false" aria-controls="menu">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-        <span class="sr-only">Menu openen</span>
-      </button>
+      <div class="flex items-center gap-2 md:order-last md:ml-3">
+        <button id="modusKnop" type="button" class="cursor-pointer text-sm font-semibold px-3 py-2 rounded border-2 border-olive hover:bg-olive hover:text-cream dark:border-salie">Donkere modus</button>
+
+        <button id="menuKnop" type="button" class="cursor-pointer md:hidden p-2 rounded hover:bg-olive hover:text-cream" aria-expanded="false" aria-controls="menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <span class="sr-only">Menu openen</span>
+        </button>
+      </div>
 
       <nav id="menu" class="hidden w-full md:block md:w-auto" aria-label="Hoofdmenu">
         <ul class="flex flex-col gap-1 py-2 md:flex-row md:py-0">
-          <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Home</a></li>
+          <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">Home</a></li>
           <li id="submenuOuder" class="group relative">
-            <a href="portfolio.html" id="submenuLink" aria-expanded="false" aria-controls="submenu" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream group-has-[[aria-current=page]]:underline underline-offset-4 aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">
+            <a href="portfolio.html" id="submenuLink" aria-expanded="false" aria-controls="submenu" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream group-has-[[aria-current=page]]:underline underline-offset-4 aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">
               Portfolio
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden md:block w-4 h-4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </a>
-            <ul id="submenu" class="pl-4 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg">
-              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Netwerkconfiguratie</a></li>
-              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Webserver setup</a></li>
-              <li><a href="project-portfolio-website.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Portfolio website</a></li>
-              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Linux beheer</a></li>
-              <li><a href="project-database.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">Database ontwerp</a></li>
-              <li><a href="project-iot.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm">IoT-project</a></li>
+            <ul id="submenu" class="pl-4 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg dark:md:bg-donker">
+              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Netwerkconfiguratie</a></li>
+              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Webserver setup</a></li>
+              <li><a href="project-portfolio-website.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Portfolio website</a></li>
+              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Linux beheer</a></li>
+              <li><a href="project-database.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Database ontwerp</a></li>
+              <li><a href="project-iot.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">IoT-project</a></li>
             </ul>
           </li>
-          <li><a href="contact.html" aria-current="page" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold">Contact</a></li>
+          <li><a href="contact.html" aria-current="page" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -59,37 +68,37 @@
 
   <div class="max-w-6xl mx-auto w-full px-4 py-8 flex-1 flex flex-col lg:flex-row gap-6">
 
-    <main id="inhoud" class="lg:w-3/4 bg-white border-2 border-olive rounded-lg p-6">
-      <p class="uppercase tracking-widest text-sm font-semibold text-olive mb-1">Contact</p>
+    <main id="inhoud" class="lg:w-3/4 bg-white border-2 border-olive rounded-lg p-6 dark:bg-forest">
+      <p class="uppercase tracking-widest text-sm font-semibold text-olive mb-1 dark:text-salie">Contact</p>
       <h1 class="text-3xl font-bold tracking-tight mb-6">Neem contact op</h1>
 
-      <p class="text-sm mb-6">Velden met een <span class="font-bold text-red-700">*</span> zijn verplicht.</p>
+      <p class="text-sm mb-6">Velden met een <span class="font-bold text-red-700 dark:text-red-300">*</span> zijn verplicht.</p>
 
       <form name="contact" method="POST" data-netlify="true" class="max-w-xl space-y-5">
         <div>
-          <label for="naam" class="block font-semibold mb-1">Naam <span class="text-red-700" aria-hidden="true">*</span></label>
+          <label for="naam" class="block font-semibold mb-1">Naam <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span></label>
           <input type="text" id="naam" name="naam" autocomplete="name" required
-            class="peer w-full border-2 border-olive rounded-lg px-3 py-2 bg-white user-invalid:border-red-700">
-          <p class="hidden peer-user-invalid:block mt-1 text-sm font-semibold text-red-700">Fout: je naam ontbreekt. Vul je voor- en achternaam in.</p>
+            class="peer w-full border-2 border-olive rounded-lg px-3 py-2 bg-white user-invalid:border-red-700 dark:bg-donker dark:text-cream dark:border-salie dark:user-invalid:border-red-400">
+          <p class="hidden peer-user-invalid:block mt-1 text-sm font-semibold text-red-700 dark:text-red-300">Fout: je naam ontbreekt. Vul je voor- en achternaam in.</p>
         </div>
 
         <div>
-          <label for="email" class="block font-semibold mb-1">E-mailadres <span class="text-red-700" aria-hidden="true">*</span></label>
+          <label for="email" class="block font-semibold mb-1">E-mailadres <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span></label>
           <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hulp"
-            class="peer w-full border-2 border-olive rounded-lg px-3 py-2 bg-white user-invalid:border-red-700">
-          <p id="email-hulp" class="mt-1 text-sm text-forest/70">Ik gebruik dit adres alleen om je te antwoorden.</p>
-          <p class="hidden peer-user-invalid:block mt-1 text-sm font-semibold text-red-700">Fout: dit is geen geldig e-mailadres. Gebruik de vorm naam@voorbeeld.be.</p>
+            class="peer w-full border-2 border-olive rounded-lg px-3 py-2 bg-white user-invalid:border-red-700 dark:bg-donker dark:text-cream dark:border-salie dark:user-invalid:border-red-400">
+          <p id="email-hulp" class="mt-1 text-sm text-forest/70 dark:text-cream/80">Ik gebruik dit adres alleen om je te antwoorden.</p>
+          <p class="hidden peer-user-invalid:block mt-1 text-sm font-semibold text-red-700 dark:text-red-300">Fout: dit is geen geldig e-mailadres. Gebruik de vorm naam@voorbeeld.be.</p>
         </div>
 
         <div>
-          <label for="bericht" class="block font-semibold mb-1">Bericht <span class="text-red-700" aria-hidden="true">*</span></label>
+          <label for="bericht" class="block font-semibold mb-1">Bericht <span class="text-red-700 dark:text-red-300" aria-hidden="true">*</span></label>
           <textarea id="bericht" name="bericht" rows="6" minlength="10" required aria-describedby="bericht-hulp"
-            class="peer w-full border-2 border-olive rounded-lg px-3 py-2 bg-white user-invalid:border-red-700"></textarea>
-          <p id="bericht-hulp" class="mt-1 text-sm text-forest/70">Schrijf minstens 10 tekens.</p>
-          <p class="hidden peer-user-invalid:block mt-1 text-sm font-semibold text-red-700">Fout: je bericht is leeg of te kort. Schrijf minstens 10 tekens.</p>
+            class="peer w-full border-2 border-olive rounded-lg px-3 py-2 bg-white user-invalid:border-red-700 dark:bg-donker dark:text-cream dark:border-salie dark:user-invalid:border-red-400"></textarea>
+          <p id="bericht-hulp" class="mt-1 text-sm text-forest/70 dark:text-cream/80">Schrijf minstens 10 tekens.</p>
+          <p class="hidden peer-user-invalid:block mt-1 text-sm font-semibold text-red-700 dark:text-red-300">Fout: je bericht is leeg of te kort. Schrijf minstens 10 tekens.</p>
         </div>
 
-        <p class="text-sm text-forest/70">
+        <p class="text-sm text-forest/70 dark:text-cream/80">
           Privacy: je bericht wordt bewaard bij Netlify, de dienst achter deze site. Ik gebruik je naam en e-mailadres alleen om je te antwoorden en deel ze met niemand.
         </p>
 
@@ -105,7 +114,7 @@
       <h2 class="text-xl font-bold tracking-tight mb-4">Contactinformatie</h2>
       <ul class="space-y-3 text-sm">
         <li>
-          <a href="mailto:samirazaoumnajah@gmail.com" class="flex items-center gap-2 hover:underline">
+          <a href="mailto:samirazaoumnajah@gmail.com" class="flex items-center gap-2 break-all hover:underline">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             samirazaoumnajah@gmail.com
           </a>
@@ -130,9 +139,9 @@
     </aside>
   </div>
 
-  <footer class="bg-forest text-cream">
+  <footer class="bg-forest text-cream dark:border-t-2 dark:border-olive">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-sm">
-      <p>Samir Azaoum &bull; <a href="contact.html" class="underline underline-offset-4 hover:text-white">Contact</a> &bull; &copy; 2026</p>
+      <p>&copy; <span data-jaar>2026</span> Samir Azaoum &bull; <a href="contact.html" class="underline underline-offset-4 hover:text-white">Contact</a></p>
 
       <ul class="flex gap-2">
         <li>

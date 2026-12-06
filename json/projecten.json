@@ -3,44 +3,56 @@
     {
       "titel": "Netwerkconfiguratie",
       "samenvatting": "Een VLAN-netwerk met routing en switching via Cisco-apparatuur.",
-      "afbeelding": "assets/images/aquarel-golven.avif",
+      "afbeelding": "assets/images/aquarel-golven.webp",
       "alt": "Groene en crèmekleurige golvende vormen",
-      "link": "project-netwerkconfiguratie.html"
+      "link": "project-netwerkconfiguratie.html",
+      "breedte": 626,
+      "hoogte": 351
     },
     {
       "titel": "Webserver setup",
       "samenvatting": "Apache en Nginx installeren en instellen op een Linux-server.",
-      "afbeelding": "assets/images/papier-golven.avif",
+      "afbeelding": "assets/images/papier-golven.webp",
       "alt": "Lagen papier in groen, crème en beige",
-      "link": "project-webserver.html"
+      "link": "project-webserver.html",
+      "breedte": 740,
+      "hoogte": 416
     },
     {
       "titel": "Portfolio website",
       "samenvatting": "Deze responsieve website, gemaakt met HTML, Tailwind CSS en JavaScript.",
-      "afbeelding": "assets/images/aquarel-vlakken.avif",
+      "afbeelding": "assets/images/aquarel-vlakken.webp",
       "alt": "Abstracte vlakken in groen, bruin en zandkleur",
-      "link": "project-portfolio-website.html"
+      "link": "project-portfolio-website.html",
+      "breedte": 740,
+      "hoogte": 415
     },
     {
       "titel": "Linux beheer",
       "samenvatting": "De nieuwste projecten komen weldra online.",
-      "afbeelding": "assets/images/placeholder.png",
+      "afbeelding": "assets/images/placeholder.webp",
       "alt": "Nog geen afbeelding voor Linux beheer",
-      "link": "project-linux-beheer.html"
+      "link": "project-linux-beheer.html",
+      "breedte": 400,
+      "hoogte": 400
     },
     {
       "titel": "Database ontwerp",
       "samenvatting": "De nieuwste projecten komen weldra online.",
-      "afbeelding": "assets/images/placeholder.png",
+      "afbeelding": "assets/images/placeholder.webp",
       "alt": "Nog geen afbeelding voor Database ontwerp",
-      "link": "project-database.html"
+      "link": "project-database.html",
+      "breedte": 400,
+      "hoogte": 400
     },
     {
       "titel": "IoT-project",
       "samenvatting": "De nieuwste projecten komen weldra online.",
-      "afbeelding": "assets/images/placeholder.png",
+      "afbeelding": "assets/images/placeholder.webp",
       "alt": "Nog geen afbeelding voor het IoT-project",
-      "link": "project-iot.html"
+      "link": "project-iot.html",
+      "breedte": 400,
+      "hoogte": 400
     }
   ]
 }
