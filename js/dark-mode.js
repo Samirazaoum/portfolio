@@ -1,28 +1,31 @@
 const modusKnop = document.querySelector("#modusKnop");
 const html = document.documentElement;
 
-function zetModus(donker) {
-  html.classList.toggle("dark", donker);
+let donker = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+if (localStorage.getItem("modus") === "donker") {
+  donker = true;
+}
+if (localStorage.getItem("modus") === "licht") {
+  donker = false;
+}
+
+function toonModus() {
   if (donker) {
+    html.classList.add("dark");
     modusKnop.textContent = "Lichte modus";
   } else {
+    html.classList.remove("dark");
     modusKnop.textContent = "Donkere modus";
   }
 }
 
-const bewaard = localStorage.getItem("modus");
-
-if (bewaard === "donker") {
-  zetModus(true);
-} else if (bewaard === "licht") {
-  zetModus(false);
-} else {
-  zetModus(window.matchMedia("(prefers-color-scheme: dark)").matches);
-}
+toonModus();
 
 modusKnop.addEventListener("click", function () {
-  const donker = !html.classList.contains("dark");
-  zetModus(donker);
+  donker = !donker;
+  toonModus();
+
   if (donker) {
     localStorage.setItem("modus", "donker");
   } else {

@@ -31,7 +31,8 @@
       "@type": "Person",
       "name": "Samir Azaoum Najah",
       "url": "https://samir-azaoumnajah.netlify.app/"
-    }
+    },
+    "image": "https://samir-azaoumnajah.netlify.app/assets/images/project-database.webp"
   }
   </script>
 
@@ -72,22 +73,22 @@
 
       <nav id="menu" class="hidden w-full md:block md:w-auto" aria-label="Hoofdmenu">
         <ul class="flex flex-col gap-1 py-2 md:flex-row md:py-0">
-          <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">Home</a></li>
-          <li id="submenuOuder" class="group relative">
-            <a href="portfolio.html" id="submenuLink" aria-expanded="false" aria-controls="submenu" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream group-has-[[aria-current=page]]:underline underline-offset-4 aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">
+          <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream">Home</a></li>
+          <li class="group relative">
+            <a href="portfolio.html" class="flex items-center gap-1 px-3 py-2 rounded hover:bg-olive hover:text-cream underline underline-offset-4">
               Portfolio
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden md:block w-4 h-4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </a>
-            <ul id="submenu" class="pl-4 md:hidden md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg dark:md:bg-donker">
-              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Netwerkconfiguratie</a></li>
-              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Webserver setup</a></li>
-              <li><a href="project-portfolio-website.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Portfolio website</a></li>
-              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Linux beheer</a></li>
-              <li><a href="project-database.html" aria-current="page" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">Database ontwerp</a></li>
-              <li><a href="project-iot.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold text-sm dark:aria-[current=page]:bg-olive">IoT-project</a></li>
+            <ul class="pl-4 md:hidden md:group-hover:block md:group-focus-within:block md:absolute md:right-0 md:top-full md:z-20 md:w-64 md:pl-2 md:p-2 md:bg-cream md:border-2 md:border-olive md:rounded-lg md:shadow-lg dark:md:bg-donker">
+              <li><a href="project-netwerkconfiguratie.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream text-sm">Netwerkconfiguratie</a></li>
+              <li><a href="project-webserver.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream text-sm">Webserver setup</a></li>
+              <li><a href="project-portfolio-website.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream text-sm">Portfolio website</a></li>
+              <li><a href="project-linux-beheer.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream text-sm">Linux beheer</a></li>
+              <li><a href="project-database.html" aria-current="page" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream text-sm bg-forest text-cream font-semibold dark:bg-olive">Database ontwerp</a></li>
+              <li><a href="project-iot.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream text-sm">IoT-project</a></li>
             </ul>
           </li>
-          <li><a href="contact.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream aria-[current=page]:bg-forest aria-[current=page]:text-cream aria-[current=page]:font-semibold dark:aria-[current=page]:bg-olive">Contact</a></li>
+          <li><a href="contact.html" class="block px-3 py-2 rounded hover:bg-olive hover:text-cream">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -104,8 +105,29 @@
       <p class="uppercase tracking-widest text-sm font-semibold text-olive mt-4 mb-1 dark:text-salie">Project</p>
       <h1 class="text-3xl font-bold tracking-tight mb-6">Database ontwerp</h1>
 
+      <figure class="mb-6 md:w-3/4">
+        <img fetchpriority="high" src="assets/images/project-database.webp" alt="Schema van de database: een tabel Product met id, naam, aantal, categorie_id en locatie_id, gekoppeld aan de tabellen Categorie en Locatie" width="800" height="450" class="w-full aspect-video object-cover rounded-lg border-2 border-olive">
+        <figcaption class="mt-2 text-sm text-forest/70 dark:text-cream/80">Ontwerp van de tabellen voor het inventarissysteem.</figcaption>
+      </figure>
+
       <p class="mb-3">Databaseontwerp en SQL-queries voor een inventarissysteem.</p>
-      <p class="mb-6 font-semibold">De nieuwste projecten komen weldra online.</p>
+      <p class="mb-6 font-semibold">Dit project komt binnenkort online.</p>
+
+      <h2 class="text-xl font-bold tracking-tight mb-2">Wat ik ga doen</h2>
+      <ul class="space-y-2">
+        <li class="flex items-start gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive dark:text-salie" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          De tabellen en hun verbanden ontwerpen
+        </li>
+        <li class="flex items-start gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive dark:text-salie" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          De database aanmaken met SQL
+        </li>
+        <li class="flex items-start gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mt-0.5 shrink-0 text-olive dark:text-salie" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Queries schrijven om de voorraad op te vragen
+        </li>
+      </ul>
     </main>
 
     <aside class="lg:w-1/4 bg-olive text-cream rounded-lg p-6 h-fit">

@@ -10,19 +10,11 @@ body {
   font-family: 'Montserrat', sans-serif;
 }
 
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
+:focus-visible {
   outline: 3px solid #283618;
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px #fefae0;
 }
 
-.dark a:focus-visible,
-.dark button:focus-visible,
-.dark input:focus-visible,
-.dark textarea:focus-visible {
+.dark :focus-visible {
   outline-color: #ccd5ae;
-  box-shadow: 0 0 0 2px #141b0c;
 }

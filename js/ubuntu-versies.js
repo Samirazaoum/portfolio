@@ -2,40 +2,32 @@ const melding = document.querySelector("#apiMelding");
 const lijst = document.querySelector("#versies");
 const sjabloon = document.querySelector("#versieSjabloon");
 
-fetch("https://endoflife.date/api/v1/products/ubuntu")
-  .then(function (response) {
-    if (!response.ok) {
-      throw new Error("HTTP-fout " + response.status);
-    }
-    return response.json();
-  })
-  .then(function (data) {
+async function toonVersies() {
+  try {
+    const response = await fetch("https://endoflife.date/api/v1/products/ubuntu");
+    const data = await response.json();
     const versies = data.result.releases.slice(0, 4);
-
-    if (versies.length === 0) {
-      melding.textContent = "Er zijn op dit moment geen Ubuntu-versies gevonden.";
-      return;
-    }
 
     for (const versie of versies) {
       const kaartje = sjabloon.content.cloneNode(true);
-      kaartje.querySelector('[data-veld="naam"]').textContent = versie.label;
-      kaartje.querySelector('[data-veld="uitgave"]').textContent = "Laatste uitgave: " + versie.latest.name;
+      const teksten = kaartje.querySelectorAll("p");
 
-      let zin = "";
+      kaartje.querySelector("h3").textContent = versie.label;
+      teksten[0].textContent = "Laatste uitgave: " + versie.latest.name;
+
       if (versie.isEol) {
-        zin = "Krijgt geen updates meer sinds " + versie.eolFrom + ".";
+        teksten[1].textContent = "Krijgt geen updates meer sinds " + versie.eolFrom + ".";
       } else {
-        zin = "Wordt nog ondersteund tot " + versie.eolFrom + ".";
+        teksten[1].textContent = "Wordt nog ondersteund tot " + versie.eolFrom + ".";
       }
-      kaartje.querySelector('[data-veld="steun"]').textContent = zin;
 
       lijst.append(kaartje);
     }
 
     melding.textContent = "";
-  })
-  .catch(function (fout) {
+  } catch (fout) {
     melding.textContent = "De gegevens over Ubuntu konden niet geladen worden. Probeer het later opnieuw.";
-    console.error(fout);
-  });
+  }
+}
+
+toonVersies();
