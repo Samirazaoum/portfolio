@@ -8,6 +8,11 @@ async function toonVersies() {
     const data = await response.json();
     const versies = data.result.releases.slice(0, 4);
 
+    if (versies.length === 0) {
+      melding.textContent = "Er zijn nu geen gegevens over Ubuntu. Kom later nog eens terug.";
+      return;
+    }
+
     for (const versie of versies) {
       const kaartje = sjabloon.content.cloneNode(true);
       const teksten = kaartje.querySelectorAll("p");
