@@ -108,7 +108,7 @@
 
       <figure class="mb-6 md:w-3/4">
         <img fetchpriority="high" src="assets/images/project-webserver.webp" alt="Schema: een bezoeker gaat via een firewall die enkel poort 80 en 443 doorlaat naar een Linux-server met Apache en Nginx" width="800" height="450" class="w-full aspect-video object-cover rounded-lg border-2 border-olive">
-        <figcaption class="mt-2 text-sm text-forest/70 dark:text-cream/80">Schema van mijn opstelling: de firewall laat enkel webverkeer door naar Apache of Nginx.</figcaption>
+        <figcaption class="mt-2 text-sm text-forest/70 dark:text-cream/80">Schema van mijn opstelling: de firewall laat enkel webverkeer door naar Apache of Nginx. Bron: eigen schema.</figcaption>
       </figure>
 
       <h2 class="text-xl font-bold tracking-tight mb-2">Beschrijving</h2>
@@ -134,6 +134,41 @@
           De firewall ingesteld zodat alleen poort 80 en 443 openstaan
         </li>
       </ul>
+
+      <h2 class="text-xl font-bold tracking-tight mb-2">Apache en Nginx naast elkaar</h2>
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-sm text-left border-2 border-olive">
+          <thead class="bg-olive text-cream">
+            <tr>
+              <th scope="col" class="p-2">Stap</th>
+              <th scope="col" class="p-2">Apache</th>
+              <th scope="col" class="p-2">Nginx</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-olive">
+              <th scope="row" class="p-2">Installeren</th>
+              <td class="p-2">sudo apt install apache2</td>
+              <td class="p-2">sudo apt install nginx</td>
+            </tr>
+            <tr class="border-t border-olive">
+              <th scope="row" class="p-2">Instellingen</th>
+              <td class="p-2">/etc/apache2/</td>
+              <td class="p-2">/etc/nginx/</td>
+            </tr>
+            <tr class="border-t border-olive">
+              <th scope="row" class="p-2">Instellingen testen</th>
+              <td class="p-2">sudo apache2ctl configtest</td>
+              <td class="p-2">sudo nginx -t</td>
+            </tr>
+            <tr class="border-t border-olive">
+              <th scope="row" class="p-2">Herstarten</th>
+              <td class="p-2">sudo systemctl restart apache2</td>
+              <td class="p-2">sudo systemctl restart nginx</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 class="text-xl font-bold tracking-tight mb-2">Hoe lang krijgt Ubuntu nog updates?</h2>
       <p class="mb-3">Deze gegevens komen live van endoflife.date. Zo zie ik meteen welke versie ik best kies voor een server.</p>
